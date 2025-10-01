@@ -1,0 +1,47 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+int main()
+{
+	double x; // вхідний аргумент
+	double a; // вхідний параметр
+	double b; // вхідний параметр
+	double c; // вхідний параметр
+	double F; // результат обчислення виразу
+	double xp, xk, dx;
+	cout << "a = "; cin >> a;
+	cout << "b = "; cin >> b;
+	cout << "c = "; cin >> c;
+	cout << "x = "; cin >> x;
+	cout << "xp = "; cin >> xp;
+	cout << "xk = "; cin >> xk;
+	cout << "dx = "; cin >> dx;
+	cout << fixed;
+	cout << "-----------------------" << endl;
+	cout << "|" << setw(10) << "x"
+		<< " |" << setw(12) << "F" << " |" << endl;
+	cout << "-----------------------" << endl;
+	x = xp;
+
+		while (x <= xk)
+		{ 
+				if (c < 0 && x != 0)
+				F = -a * x - c;
+			else 
+				if (c > 0 && x == 0)
+				F = (x - a)/(1.0 * (-c));
+			else 
+				if (!(c < 0 && x != 0) && !(c > 0 && x == 0))
+				F = (b * x) / (c - a);
+
+			cout << "|" << setw(10) << setprecision(2) << x
+				<< " |" << setw(12) << setprecision(5) << F
+				<< " |" << endl;
+
+			x += dx;
+		}
+	cout << "-----------------------" << endl;
+	cin.get();
+	return 0;
+}
